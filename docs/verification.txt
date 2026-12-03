@@ -1,0 +1,15 @@
+$ PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH TF_PLUGIN_CACHE_DIR=/workspace/nextwork-portfolio/tf-plugin-cache ./local-test.sh
+
+Success! The configuration is valid.
+
+Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+igw_id = "igw-01b91f2a1c27f6620"
+public_subnet_id = "subnet-70456dc811b3eff3c"
+vpc_id = "vpc-cd56e8244510292d8"
+PASS: VPC CIDR is 10.0.0.0/16
+PASS: public subnet 10.0.0.0/24 in VPC
+PASS: public subnet auto-assigns public IPs
+PASS: IGW attached to VPC
+ALL 4 CHECKS PASSED
+
+[exit code 0]

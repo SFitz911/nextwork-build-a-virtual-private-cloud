@@ -1,0 +1,48 @@
+=== REAL AWS RUN: nextwork-build-a-virtual-private-cloud  2026-12-02 19:17 CST  region us-east-1 ===
+AMI (AL2023 latest via SSM): ami-000d209a4fc9822c4
+$ terraform init -input=false -no-color
+Initializing the backend...
+Initializing provider plugins...
+- Finding hashicorp/aws versions matching "~> 5.70"...
+- Installing hashicorp/aws v5.100.0...
+- Installed hashicorp/aws v5.100.0 (signed by HashiCorp)
+Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.
+Terraform has been successfully initialized!
+$ terraform apply -auto-approve -input=false -no-color -var project_tag=nextwork-build-a-virtual-private-cloud
+aws_vpc.nextwork: Creating...
+aws_vpc.nextwork: Creation complete after 12s [id=vpc-061ef02273477bba1]
+aws_internet_gateway.igw: Creating...
+aws_subnet.public: Creating...
+aws_internet_gateway.igw: Creation complete after 0s [id=igw-046adebc916346fa1]
+aws_subnet.public: Creation complete after 11s [id=subnet-0a2ecda7760a14734]
+Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+Outputs:
+igw_id = "igw-046adebc916346fa1"
+public_subnet_id = "subnet-0a2ecda7760a14734"
+vpc_id = "vpc-061ef02273477bba1"
+$ terraform output -no-color
+igw_id = "igw-046adebc916346fa1"
+public_subnet_id = "subnet-0a2ecda7760a14734"
+vpc_id = "vpc-061ef02273477bba1"
+$ python3 checks.py
+PASS: VPC CIDR is 10.0.0.0/16
+PASS: public subnet 10.0.0.0/24 in VPC
+PASS: public subnet auto-assigns public IPs
+PASS: IGW attached to VPC
+ALL 4 CHECKS PASSED
+=== checks finished 19:18 CST ===
+=== TEARDOWN 2026-12-02 19:18 CST ===
+$ terraform destroy -auto-approve -input=false -no-color -var project_tag=nextwork-build-a-virtual-private-cloud
+aws_internet_gateway.igw: Destroying... [id=igw-046adebc916346fa1]
+aws_subnet.public: Destroying... [id=subnet-0a2ecda7760a14734]
+aws_internet_gateway.igw: Destruction complete after 0s
+aws_subnet.public: Destruction complete after 0s
+aws_vpc.nextwork: Destroying... [id=vpc-061ef02273477bba1]
+aws_vpc.nextwork: Destruction complete after 1s
+Destroy complete! Resources: 3 destroyed.
+$ terraform state list   (should be empty)
+$ aws resourcegroupstaggingapi get-resources --tag-filters Key=Project,Values=nextwork-build-a-virtual-private-cloud
+(empty output = nothing tagged for this project is left; tagging API may lag a few minutes for just-deleted items)
